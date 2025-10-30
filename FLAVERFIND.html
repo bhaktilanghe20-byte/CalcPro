@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>welcome to bhakti's kitchen-Tasty Recipes All categories</title>
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "poppins",sans-serif;
+    transition: 0.2s ease;
+}
+body{
+   background-color: #fff7ed;
+   color: #333;
+}
+header{
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: #fff91d;
+color: white;
+position: sticky;
+top: 0;
+z-index: 10;
+}
+
+.logo{
+    font-size: 26px;
+    font-weight: 700;
+}
+
+nav a{
+text-decoration: none;
+color: white;
+margin-left: 18px;
+font-size: 16px;
+font-weight: 500;
+}
+.hero{
+background: url("./kitchenbanner.jpg.jpg") center/cover no-repeat;
+height:55vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+color: white;
+padding: 10px;
+}
+
+.hero h1{
+    font-size: 45px;
+    font-weight: 700;
+}
+
+.hero p{
+    font-size: 18px;
+    margin: 30px 0;
+}
+.hero button{
+    padding: 10px 22px;
+    border:none;
+    font-size: 17px;
+    border-radius: 6px;
+    background: #ff914d;
+    cursor: pointer;
+}
+.search-filter{
+  text-align: center;
+  margin:30px 0;
+}
+input{
+width: 60%;
+padding: 10px;
+border-radius: 25px;
+border:2px solid #ff914d ;
+background-color: #000000;
+color: #ffffff;
+font-size: 16px;
+}
+input::placeholder{
+    color:#ffffff;
+    opacity: 1;
+}
+.filter-btns{
+    margin-top: 18px;
+}
+.filter-btns button{
+padding: 8px 18px;
+margin: 5px;
+border-radius: 20px;
+border:none;
+background: #ff914d;
+color:white;
+cursor: pointer;
+font-size: 14px;
+}
+.recipes-container{
+display: flex;
+flex-wrap: wrap;
+justify-content:center;
+gap:22px;
+padding:20px;
+}
+
+.recipe-card{
+    width: 220px;
+    height: auto;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.recipe-card img{
+width: 100px;
+height: 170px;
+object-fit: cover;
+}
+
+.recipe-card h3{
+padding:10px;
+font-size: 18px;
+font-weight: 600;
+}
+
+.recipe-card p{
+padding: 0 10px 10px;
+color: #555;
+font-size: 14px;
+}
+
+.recipe-card button{
+width: 100%;
+padding: 10px;
+border: none;
+background: #ff914d;
+color: white;
+font-size: 15px;
+cursor: pointer;
+}
+
+footer{
+    text-align: center;
+    padding: 18px;
+    background: #333;
+    color: white;
+    margin-top: 20px;
+     
+}
+.dark{ 
+    background: #1a1a1a;
+    color:white;
+
+}
+
+.dark.recipe-card{
+background: #333;
+color:white; 
+}
+
+.dark footer{
+background: black;
+}
+#toggleMode{
+    cursor: pointer;
+   background: white;
+   border-radius: 50%;
+   width:35px;
+   height: 35px;
+   border: none;
+}
+</style>    
+</head>
+<body>
+
+<header>
+<div class="logo">Tasty<span>recipes</div>
+<button id="toggleMode">💕</button>
+</header>
+<section class="hero">
+<h1>Discover & cook Delicious Recipes</h1>
+<p>Indian .Chef's Special .Dessert .Home-Style .PureVeg</p>
+<button>Explore Recipes</button>
+</section>
+
+
+<div class="search-filter">
+<input type="text"id="searchInput" placeholder="search recipes...">
+<div class="filter-btns">
+<div class="filter-btns">
+  <button onclick="filterRecipes('all')">All</button>
+  <button onclick="filterRecipes('indian')">Indian</button>
+  <button onclick="filterRecipes('chefs special')">Chefs Special</button>
+  <button onclick="filterRecipes('dessert')">Dessert</button>
+  <button onclick="filterRecipes('Home')">Home</button>
+</div>
+</div>
+<script>
+
+const recipes = [
+  
+  { name: "Sandwich", img: "./sandwich.jpg", category: "chefs special" },
+  { name: "Noodles", img: "./noodles.jpg", category: "chefs special" },
+  { name: "Burger", img: "./burger.jpg.jpg", category: "chefs special" },
+  { name: "Pizza", img: "./pizza.jpg.jpg", category: "chefs special" },
+
+  { name: "Gulab Jamun", img: "./Gulab_Jamun.jpg.jpg", category: "dessert" },
+  { name: "Lawacake", img: "./lawa_cake.jpg.jpg", category: "dessert" },
+  { name: "Ice-cream", img: "./ice-cream.jpg", category: "dessert" },
+  { name: "Cake", img: "./cake.jpg", category: "dessert" },
+
+  { name: "Paneer Butter Masala", img: "./Panner_butter_masala.jpg.jpg", category: "indian" },
+  { name: "Puranpoli", img: "./puranpoli.jpg", category: "indian" },
+  { name: "Dosa", img: "./dosa.jpg.jpg", category: "indian" },
+  { name: "Idali", img: "./idali-jpg.jpg", category: "indian" },
+
+  { name: "Chapati & Bhaji", img: "./roti-sabzi.jpg.jpg", category: "Home" },
+  { name: "Veg Biryani", img: "./vegbiriyani.jpg", category: "Home" },
+  { name: "Vegsalad", img: "./vegsalad.jpg.jpg", category: "Home" },
+  { name: "Dalchawal", img: "./dalchawal.jpg.jpg", category: "Home" },
+
+
+];
+
+// Container where r  ecipes will display
+const container = document.createElement('div');
+container.classList.add('recipes-container');
+document.body.appendChild(container);
+
+// Function to show recipes
+function displayRecipes(recipesToShow) {
+  const container = document.getElementById("recipeContainer");
+  container.innerHTML = "";
+
+  // Function to show recipes
+function displayRecipes(list) {
+  container.innerHTML = "";
+  list.forEach(recipe => {
+    const card = document.createElement('div');
+    card.classList.add('recipe-card');
+    card.innerHTML = `
+      <img src="${recipe.img}" alt="${recipe.name}">
+      <h3>${recipe.name}</h3>
+      <button>View Recipe</button>
+    `;
+    container.appendChild(card);
+  });
+}
+}
+
+
+ // Container where recipes will display
+
+// Function to show recipes
+function displayRecipes(list) {
+  container.innerHTML = "";
+  list.forEach(recipe => {
+    const card = document.createElement('div');
+    card.classList.add('recipe-card');
+    card.innerHTML = `
+      <img src="${recipe.img}" alt="${recipe.name}">
+      <h3>${recipe.name}</h3>
+      <button>View Recipe</button>
+  `;
+    container.appendChild(card);
+  });
+}
+
+// Filter function
+function filterRecipes(category) {
+  if (category === 'all') {
+    displayRecipes(recipes);
+  } else {
+    const filtered = recipes.filter(r => r.category === category);
+    displayRecipes(filtered);
+  }
+}
+displayRecipes(recipes); 
+// Search box filter
+const searchBox = document.getElementById("search");
+
+searchBox.addEventListener("keyup", () => {
+  const searchText = searchBox.value.toLowerCase();
+  const filtered = recipes.filter(recipe =>
+    recipe.name.toLowerCase().includes(searchText)
+  );
+  displayRecipes(filtered);
+});
+</script> 
+</body>
+</html>
